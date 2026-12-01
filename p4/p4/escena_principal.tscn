@@ -1,0 +1,68 @@
+[gd_scene load_steps=11 format=3 uid="uid://divq67slfuf5q"]
+
+[ext_resource type="Script" uid="uid://dqpxbsfp12s2s" path="res://scripts/nodos/ejes3D.gd" id="1_r0811"]
+[ext_resource type="Script" uid="uid://vbongdsotjuy" path="res://scripts/nodos/script_raiz.gd" id="1_rftnj"]
+[ext_resource type="Script" uid="uid://ccphyxo4hk3ku" path="res://scripts/nodos/camara_3d_orbital.gd" id="3_rftnj"]
+[ext_resource type="Script" uid="uid://br1v81y71o1vx" path="res://scripts/nodos/donuts.gd" id="4_rftnj"]
+[ext_resource type="Script" uid="uid://sirycm4vbqjc" path="res://scripts/nodos/paredes.gd" id="5_0or06"]
+[ext_resource type="Texture2D" uid="uid://c41lqb2tdc4f8" path="res://texturas/mapanormales.jpg" id="6_afc6g"]
+[ext_resource type="Script" uid="uid://veqxgst22wv4" path="res://scripts/nodos/cubo_logo.gd" id="7_iupgd"]
+[ext_resource type="Script" uid="uid://bvsyj5bwyoaxm" path="res://scripts/nodos/piramidetext.gd" id="8_lhnnm"]
+[ext_resource type="Script" uid="uid://by62k71ep4ofj" path="res://scripts/nodos/diana.gd" id="9_5e3jd"]
+[ext_resource type="Script" uid="uid://dpurboqwj58dq" path="res://scripts/nodos/donut_textura.gd" id="10_1xgag"]
+
+[node name="EscenaPrincipal" type="Node3D"]
+script = ExtResource("1_rftnj")
+
+[node name="Ejes3D" type="Node3D" parent="."]
+script = ExtResource("1_r0811")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.29619813, 0.17100999, -0.93969244, -0.8137976, 0.46984622, 0.34202006, 0.4999999, 0.8660253, -4.107526e-08, -10, 2, 0)
+light_energy = 2.0
+directional_shadow_max_distance = 1500.0
+directional_shadow_pancake_size = 5.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+light_energy = 5.0
+omni_range = 2.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(3.7855173e-08, 2.1855696e-08, 1, 0.50000006, -0.8660254, 0, 0.8660254, 0.50000006, -4.371139e-08, 7, 0, 0)
+light_energy = 3.649
+light_indirect_energy = 1.495
+light_volumetric_fog_energy = 1.825
+light_size = 0.082
+
+[node name="Camara3DOrbital" type="Camera3D" parent="."]
+script = ExtResource("3_rftnj")
+
+[node name="P4" type="Node3D" parent="."]
+visible = false
+
+[node name="Donuts" type="Node3D" parent="P4"]
+visible = false
+script = ExtResource("4_rftnj")
+
+[node name="Paredes" type="Node3D" parent="P4"]
+visible = false
+script = ExtResource("5_0or06")
+textura = ExtResource("6_afc6g")
+
+[node name="Adicionales" type="Node3D" parent="."]
+
+[node name="CuboLogo" type="MeshInstance3D" parent="Adicionales"]
+script = ExtResource("7_iupgd")
+
+[node name="PiramideTexturas" type="MeshInstance3D" parent="Adicionales"]
+visible = false
+script = ExtResource("8_lhnnm")
+
+[node name="Diana" type="MeshInstance3D" parent="Adicionales"]
+visible = false
+script = ExtResource("9_5e3jd")
+
+[node name="DonutTextura" type="MeshInstance3D" parent="Adicionales"]
+visible = false
+script = ExtResource("10_1xgag")

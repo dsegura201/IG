@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://qfa036hlkbkw"
+path="res://.godot/imported/large_buildingA.obj-e76da6861aba7f316fcbfda5a4d28e13.mesh"
+
+[deps]
+
+files=["res://.godot/imported/large_buildingA.obj-e76da6861aba7f316fcbfda5a4d28e13.mesh"]
+
+source_file="res://Modelos_3D/Large Building/large_buildingA.obj"
+dest_files=["res://.godot/imported/large_buildingA.obj-e76da6861aba7f316fcbfda5a4d28e13.mesh", "res://.godot/imported/large_buildingA.obj-e76da6861aba7f316fcbfda5a4d28e13.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

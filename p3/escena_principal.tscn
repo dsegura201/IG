@@ -1,0 +1,101 @@
+[gd_scene load_steps=19 format=3 uid="uid://divq67slfuf5q"]
+
+[ext_resource type="Script" uid="uid://dqpxbsfp12s2s" path="res://scripts/nodos/ejes3D.gd" id="1_r0811"]
+[ext_resource type="Script" uid="uid://vbongdsotjuy" path="res://scripts/nodos/script_raiz.gd" id="1_rftnj"]
+[ext_resource type="Script" uid="uid://ccphyxo4hk3ku" path="res://scripts/nodos/camara_3d_orbital.gd" id="3_rftnj"]
+[ext_resource type="PackedScene" uid="uid://b0k1iy7igwrv1" path="res://modelos_3D/Base/Roof Flat Center.glb" id="4_rftnj"]
+[ext_resource type="Script" uid="uid://iqjjgmy42thn" path="res://modelos_3D/Base/roof_flat_center.gd" id="5_0or06"]
+[ext_resource type="Script" uid="uid://upu2m17y3igx" path="res://scripts/nodos/brazo_principal.gd" id="7_5e3jd"]
+[ext_resource type="Script" uid="uid://dyiihrgncf8l6" path="res://scripts/nodos/brazo_secundario.gd" id="10_1xgag"]
+[ext_resource type="Script" uid="uid://du7f5jel8i12a" path="res://scripts/nodos/cable.gd" id="12_awcrs"]
+[ext_resource type="PackedScene" uid="uid://blp8jdik8wq7c" path="res://modelos_3D/Carga/Steel Cable anchor point.glb" id="13_34kg7"]
+[ext_resource type="Script" uid="uid://blaisiq87ndar" path="res://scripts/nodos/grafo_estrella.gd" id="13_sskua"]
+[ext_resource type="Script" uid="uid://bpnkh408xim0j" path="res://scripts/nodos/grafo_cubos.gd" id="16_75cdl"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_rftnj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0or06"]
+albedo_color = Color(0.28998178, 0.61504316, 0.6378308, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0or06"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_afc6g"]
+albedo_color = Color(0.1494, 0.68253666, 0.83, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0or06"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iupgd"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_afc6g"]
+
+[node name="EscenaPrincipal" type="Node3D"]
+script = ExtResource("1_rftnj")
+
+[node name="Ejes3D" type="Node3D" parent="."]
+script = ExtResource("1_r0811")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.77020144, 0.46780515, -0.4335296, -0.5088893, -0.860485, -0.024432175, -0.38447526, 0.2018009, 0.9008079, 0.33, 1.32, 3.26)
+
+[node name="Camara3DOrbital" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.37, 0)
+script = ExtResource("3_rftnj")
+
+[node name="ObjetosP3" type="Node3D" parent="."]
+visible = false
+
+[node name="NodoPadre" type="Node3D" parent="ObjetosP3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="RectanguloMesh" type="MeshInstance3D" parent="ObjetosP3/NodoPadre"]
+transform = Transform3D(4.3, 0, 0, 0, 0.08, 0, 0, 0, 0.24000002, 0, 0, 0)
+mesh = SubResource("BoxMesh_rftnj")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_0or06")
+
+[node name="NodoBase" parent="ObjetosP3/NodoPadre" instance=ExtResource("4_rftnj")]
+transform = Transform3D(0.172, 0, 0, 0, 0.30552, 0, 0, 0, 0.21864004, 0, 0.0376, 0)
+script = ExtResource("5_0or06")
+
+[node name="NodoBrazoPrincipal" type="Node3D" parent="ObjetosP3/NodoPadre/NodoBase"]
+script = ExtResource("7_5e3jd")
+
+[node name="BrazoPrincipalMesh" type="MeshInstance3D" parent="ObjetosP3/NodoPadre/NodoBase/NodoBrazoPrincipal"]
+transform = Transform3D(0.46, 0, 0, 0, 2.2349992, 0, 0, 0, 0.41999993, 0, 1.2049999, 0)
+mesh = SubResource("BoxMesh_0or06")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_afc6g")
+
+[node name="NodoConector" type="Node3D" parent="ObjetosP3/NodoPadre/NodoBase/NodoBrazoPrincipal"]
+transform = Transform3D(8.7891566e-17, 1.0958448e-08, 0.41630003, 0.22349992, -5.3243735e-08, 7.5694306e-22, 1.8358783e-09, 0.22889997, -1.6614699e-08, 0, 2.4118996, 0)
+
+[node name="ConectorMesh" type="MeshInstance3D" parent="ObjetosP3/NodoPadre/NodoBase/NodoBrazoPrincipal/NodoConector"]
+transform = Transform3D(1.375, 4.88498e-15, 7.279193e-23, -4.88498e-15, 1.375, 1.4654942e-14, -7.2791875e-23, -1.4654942e-14, 1.375, 9.536743e-07, -7.1054274e-15, 1.2621775e-29)
+mesh = SubResource("CylinderMesh_0or06")
+skeleton = NodePath("../../BrazoPrincipalMesh")
+surface_material_override/0 = SubResource("StandardMaterial3D_iupgd")
+
+[node name="NodoBrazoSecundario" type="Node3D" parent="ObjetosP3/NodoPadre/NodoBase/NodoBrazoPrincipal/NodoConector"]
+transform = Transform3D(4.153664e-14, 4.474274, 1.0407475e-06, 1.7435737e-07, -3.588565e-08, 4.3687205, 2.402114, 6.454947e-23, -1.1499975e-07, -10.7915, 8.6552575e-08, -1.5568685e-22)
+script = ExtResource("10_1xgag")
+
+[node name="BrazoSecundarioMesh" type="MeshInstance3D" parent="ObjetosP3/NodoPadre/NodoBase/NodoBrazoPrincipal/NodoConector/NodoBrazoSecundario"]
+transform = Transform3D(1.3200839e-08, 5.09, 4.4847884e-08, 0.302, -2.2249097e-07, 0, 1.154054e-15, 4.4498194e-07, -0.513, -1.658, 2.468, 0.047)
+mesh = SubResource("BoxMesh_afc6g")
+skeleton = NodePath("../../../BrazoPrincipalMesh")
+
+[node name="NodoCable" type="Node3D" parent="ObjetosP3/NodoPadre/NodoBase/NodoBrazoPrincipal/NodoConector/NodoBrazoSecundario"]
+script = ExtResource("12_awcrs")
+
+[node name="Cable" parent="ObjetosP3/NodoPadre/NodoBase/NodoBrazoPrincipal/NodoConector/NodoBrazoSecundario/NodoCable" instance=ExtResource("13_34kg7")]
+transform = Transform3D(4.995, 0, 0, 0, 4.995, 0, 0, 0, 4.995, -2.465, 0.6, 0)
+
+[node name="Extra" type="Node3D" parent="."]
+
+[node name="GrafoCubos" type="Node3D" parent="Extra"]
+visible = false
+script = ExtResource("16_75cdl")
+
+[node name="GrafoEstrellaX" type="Node3D" parent="Extra"]
+script = ExtResource("13_sskua")

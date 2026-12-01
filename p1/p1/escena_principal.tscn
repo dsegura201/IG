@@ -1,0 +1,54 @@
+[gd_scene load_steps=10 format=3 uid="uid://divq67slfuf5q"]
+
+[ext_resource type="Script" uid="uid://caudam15tg6vy" path="res://Scripts/escena_principal.gd" id="1_afc6g"]
+[ext_resource type="Script" uid="uid://dqpxbsfp12s2s" path="res://Scripts/ejes3D.gd" id="1_r0811"]
+[ext_resource type="Script" uid="uid://dlarofldpmv8x" path="res://Scripts/piramide.gd" id="3_hcujj"]
+[ext_resource type="Script" uid="uid://ccphyxo4hk3ku" path="res://Scripts/camara_3d_orbital.gd" id="3_rftnj"]
+[ext_resource type="Script" uid="uid://cw10tlk1oxhw2" path="res://Scripts/malla_piramide_l.gd" id="4_rftnj"]
+[ext_resource type="Script" uid="uid://13gd73uir8rc" path="res://Scripts/poligono_regular.gd" id="6_afc6g"]
+[ext_resource type="Script" uid="uid://slnjamjbutp6" path="res://Scripts/estrella_z.gd" id="7_iupgd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_isaxm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0811"]
+albedo_color = Color(1, 1, 0, 1)
+
+[node name="EscenaPrincipal" type="Node3D"]
+script = ExtResource("1_afc6g")
+
+[node name="Ejes3D" type="Node3D" parent="."]
+script = ExtResource("1_r0811")
+
+[node name="Camara3DOrbital" type="Camera3D" parent="."]
+script = ExtResource("3_rftnj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, 2, 2, 2)
+
+[node name="Cubo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+visible = false
+mesh = SubResource("BoxMesh_isaxm")
+surface_material_override/0 = SubResource("StandardMaterial3D_r0811")
+
+[node name="Piramide" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+script = ExtResource("3_hcujj")
+
+[node name="Adicionales1" type="Node3D" parent="."]
+
+[node name="MallaPiramideL" type="MeshInstance3D" parent="Adicionales1"]
+visible = false
+skeleton = NodePath("../..")
+script = ExtResource("4_rftnj")
+
+[node name="PoligonoRegular" type="MeshInstance3D" parent="Adicionales1"]
+visible = false
+skeleton = NodePath("../..")
+script = ExtResource("6_afc6g")
+
+[node name="EstrellaZ" type="MeshInstance3D" parent="Adicionales1"]
+visible = false
+skeleton = NodePath("../..")
+script = ExtResource("7_iupgd")

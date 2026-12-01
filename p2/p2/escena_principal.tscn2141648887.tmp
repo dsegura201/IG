@@ -1,0 +1,90 @@
+[gd_scene load_steps=17 format=3 uid="uid://divq67slfuf5q"]
+
+[ext_resource type="Script" uid="uid://dqpxbsfp12s2s" path="res://ejes3D.gd" id="1_r0811"]
+[ext_resource type="Script" uid="uid://vbongdsotjuy" path="res://script_raiz.gd" id="1_rftnj"]
+[ext_resource type="Script" uid="uid://dlarofldpmv8x" path="res://piramide.gd" id="3_hcujj"]
+[ext_resource type="Script" uid="uid://ccphyxo4hk3ku" path="res://camara_3d_orbital.gd" id="3_rftnj"]
+[ext_resource type="PackedScene" uid="uid://dnui2iuxspg0" path="res://modelos_3D/Casa/Fantasy Inn.glb" id="5_0or06"]
+[ext_resource type="ArrayMesh" uid="uid://qfa036hlkbkw" path="res://modelos_3D/Large Building/large_buildingA.obj" id="6_afc6g"]
+[ext_resource type="Script" uid="uid://bimhklfcrdtjx" path="res://donut.gd" id="7_iupgd"]
+[ext_resource type="Script" uid="uid://cknnksihwhdde" path="res://cubo_8_vertices.gd" id="8_lhnnm"]
+[ext_resource type="Script" uid="uid://bl4ahnm01xe0q" path="res://cubo_24_vertices.gd" id="9_hgi0t"]
+[ext_resource type="Script" uid="uid://digxw2ablteac" path="res://cilindro.gd" id="10_5e3jd"]
+[ext_resource type="Script" uid="uid://qr8j3dvdchnj" path="res://casa_x.gd" id="11_1xgag"]
+[ext_resource type="Script" uid="uid://jsg21l06sggw" path="res://rejilla_y.gd" id="12_awcrs"]
+[ext_resource type="Script" uid="uid://b4fvpvxfgqy1r" path="res://torre.gd" id="13_34kg7"]
+[ext_resource type="Script" uid="uid://b17cpxnmj2d0a" path="res://piramide_estrella_z.gd" id="14_sskua"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_isaxm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0811"]
+albedo_color = Color(1, 1, 0, 1)
+
+[node name="EscenaPrincipal" type="Node3D"]
+script = ExtResource("1_rftnj")
+
+[node name="Cubo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+visible = false
+mesh = SubResource("BoxMesh_isaxm")
+surface_material_override/0 = SubResource("StandardMaterial3D_r0811")
+
+[node name="Piramide" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+script = ExtResource("3_hcujj")
+
+[node name="Ejes3D" type="Node3D" parent="."]
+script = ExtResource("1_r0811")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.77020144, 0.46780515, -0.4335296, -0.5088893, -0.860485, -0.024432175, -0.38447526, 0.2018009, 0.9008079, 0.33, 1.32, 3.26)
+
+[node name="Camara3DOrbital" type="Camera3D" parent="."]
+script = ExtResource("3_rftnj")
+
+[node name="ObjetosP2" type="Node3D" parent="."]
+
+[node name="CasaFantasy" parent="ObjetosP2" instance=ExtResource("5_0or06")]
+visible = false
+
+[node name="Building" type="MeshInstance3D" parent="ObjetosP2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+visible = false
+mesh = ExtResource("6_afc6g")
+
+[node name="Donut" type="MeshInstance3D" parent="ObjetosP2"]
+visible = false
+script = ExtResource("7_iupgd")
+
+[node name="Cubo8vertices" type="MeshInstance3D" parent="ObjetosP2"]
+visible = false
+script = ExtResource("8_lhnnm")
+
+[node name="Cubo24vertices" type="MeshInstance3D" parent="ObjetosP2"]
+transform = Transform3D(0.7261308, 0, -0.68755656, 0, 1, 0, 0.68755656, 0, 0.7261308, 0.099277586, 0, -0.24923927)
+visible = false
+script = ExtResource("9_hgi0t")
+
+[node name="ObjetoRevolucion" type="MeshInstance3D" parent="ObjetosP2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+visible = false
+script = ExtResource("10_5e3jd")
+
+[node name="CasaX" type="MeshInstance3D" parent="ObjetosP2"]
+visible = false
+script = ExtResource("11_1xgag")
+
+[node name="RejillaY" type="MeshInstance3D" parent="ObjetosP2"]
+visible = false
+skeleton = NodePath("../..")
+script = ExtResource("12_awcrs")
+
+[node name="Torre" type="MeshInstance3D" parent="ObjetosP2"]
+visible = false
+script = ExtResource("13_34kg7")
+
+[node name="PiramideEstrellaZ" type="MeshInstance3D" parent="ObjetosP2"]
+script = ExtResource("14_sskua")
