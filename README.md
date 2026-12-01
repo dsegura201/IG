@@ -1,10 +1,3 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/Godot-4.x-478CBF?style=for-the-badge&logo=godotengine&logoColor=white" alt="Godot 4">
-  <img src="https://img.shields.io/badge/GDScript-3D-355570?style=for-the-badge" alt="GDScript">
-  <img src="https://img.shields.io/badge/Mallas-Texturas%20y%20luces-7c3aed?style=for-the-badge" alt="Mallas, texturas y luces">
-  <img src="https://img.shields.io/badge/UGR-Inform%C3%A1tica%20y%20Mates-b91c1c?style=for-the-badge" alt="UGR">
-</p>
-
 <h1 align="center">🎨 Informática Gráfica · UGR</h1>
 
 <p align="center">
@@ -63,11 +56,3 @@ Escena con distintos tipos de luz, materiales y texturas, incluido un **mapa de 
 3. Ejecuta la escena con `F5`. Con el ratón se mueve la cámara orbital.
 
 ---
-
-## 🤝 Créditos
-
-Los modelos 3D de la grúa y algunas texturas (por ejemplo, el logo de la Universidad de Granada) no son de mi autoría. El resto del código y las escenas son míos.
-
-<p align="center">
-  <b>David Segura Sánchez</b> · <a href="https://github.com/dsegura201">@dsegura201</a>
-</p>
